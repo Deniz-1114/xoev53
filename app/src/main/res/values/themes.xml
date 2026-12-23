@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Platform theme only: this app ships no AppCompat dependency.
+         Compose (Material 3 dark scheme) provides the real UI theme;
+         this merely prevents a white flash before first composition. -->
+    <style name="Theme.XOEV53" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+        <item name="android:statusBarColor">@color/window_background</item>
+        <item name="android:navigationBarColor">@color/window_background</item>
+    </style>
+</resources>
