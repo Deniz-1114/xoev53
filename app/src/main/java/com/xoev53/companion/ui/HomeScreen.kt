@@ -763,7 +763,7 @@ private fun EqualizerCard(
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Row(modifier = Modifier.fillMaxWidth()) {
                         Text(
-                            text = formatFrequency(bandFrequencyHz(uiState, band)),
+                            text = formatFrequencyHz(bandFrequencyHz(uiState, band)),
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurface,

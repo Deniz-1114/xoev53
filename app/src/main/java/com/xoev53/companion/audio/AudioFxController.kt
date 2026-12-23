@@ -153,7 +153,8 @@ class AudioFxController {
     private fun readDeviceCapabilities(eq: Equalizer) {
         runCatching {
             val bandCount = eq.numberOfBands.toInt()
-            _levelRangeDb.value = effectiveRangeDb(eq)
+            val (rangeMinDb, rangeMaxDb) = effectiveRangeDb(eq)
+            _levelRangeDb.value = rangeMinDb..rangeMaxDb
             if (bandCount > 0) {
                 val frequencies = (0 until bandCount).map { band ->
                     // getBandFreqRange returns millihertz; centre = midpoint.

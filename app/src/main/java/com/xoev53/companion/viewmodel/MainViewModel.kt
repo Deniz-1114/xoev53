@@ -210,7 +210,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    private fun updateSettings(settings: EqSettings, persistImmediately: Boolean) {
+    private fun updateSettings(settings: EqSettings, persistImmediately: Boolean = false) {
         _uiState.update { it.copy(eqSettings = settings) }
         if (audioFxController.isAttached.value) {
             audioFxController.apply(settings)
