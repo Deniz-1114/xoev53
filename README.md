@@ -97,6 +97,18 @@ app/src/main/
 app/src/test/       EqModelsTest.kt (pure JVM unit tests)
 ```
 
+## CI — download the APK
+
+`.github/workflows/build-apk.yml` builds on every push and pull request
+(JDK 17, Android SDK 34, Gradle 8.7 — the wrapper jar is generated in CI,
+since it's a Gradle-produced binary):
+
+- **Artifacts** (Actions tab → latest run): `xo-ev53-debug-apk`
+  (installable, debug-signed — use this one) and
+  `xo-ev53-release-apk-unsigned` (unsigned until a signing keystore is added).
+- **Tags:** pushing `v1.0.0` additionally publishes a **GitHub Release**
+  with the debug APK attached, ready to sideload.
+
 ## Build & run
 
 Requirements: **JDK 17**, **Android SDK 34** (compile/target), Gradle 8.7.
