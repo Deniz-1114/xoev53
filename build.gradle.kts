@@ -1,0 +1,8 @@
+// Root build file. Plugin versions are declared here once and applied in
+// app/build.gradle.kts without versions.
+plugins {
+    id("com.android.application") version "8.5.2" apply false
+    id("org.jetbrains.kotlin.android") version "2.0.20" apply false
+    // Compose compiler is a first-class Kotlin plugin since Kotlin 2.0.
+    id("org.jetbrains.kotlin.plugin.compose") version "2.0.20" apply false
+}

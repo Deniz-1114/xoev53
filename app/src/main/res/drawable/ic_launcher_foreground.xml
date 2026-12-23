@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Minimal over-ear headphone glyph for the adaptive launcher icon.
+  Stroke-based paths on a 108dp canvas; the system applies the adaptive
+  mask/crop, so art is kept inside the central safe zone.
+  -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Headband -->
+    <path
+        android:pathData="M30,68 L30,52 C30,36 41,27 54,27 C67,27 78,36 78,52 L78,68"
+        android:strokeWidth="5"
+        android:strokeColor="#2EE6A8"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+
+    <!-- Left ear cup -->
+    <path
+        android:pathData="M24,62 L36,62 L36,80 C36,83 34,85 31,85 L29,85 C26,85 24,83 24,80 Z"
+        android:fillColor="#E6EDF3" />
+
+    <!-- Right ear cup -->
+    <path
+        android:pathData="M72,62 L84,62 L84,80 C84,83 82,85 79,85 L77,85 C74,85 72,83 72,80 Z"
+        android:fillColor="#E6EDF3" />
+
+    <!-- Ear-cup cushions -->
+    <path
+        android:pathData="M28.5,67 L31.5,67 L31.5,78 C31.5,79.5 30.5,80.5 29,80.5 L29,80.5 C27.5,80.5 26.5,79.5 26.5,78 Z"
+        android:fillColor="#2EE6A8" />
+    <path
+        android:pathData="M76.5,67 L79.5,67 L81.5,78 C81.5,79.5 80.5,80.5 79,80.5 L79,80.5 C77.5,80.5 76.5,79.5 76.5,78 Z"
+        android:fillColor="#2EE6A8" />
+</vector>

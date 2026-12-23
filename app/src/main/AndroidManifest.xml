@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+      Bluetooth permissions.
+      * API 31+ (Android 12): BLUETOOTH_CONNECT is a runtime permission and is
+        required to read device names / connected devices. Requested at runtime.
+      * API 26-30: the legacy normal permissions below are granted at install.
+        ACCESS_FINE_LOCATION (maxSdk 30) is included for pre-Android-12 device
+        name lookups; the app itself never scans or tracks location.
+      -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_ADMIN"
+        android:maxSdkVersion="30" />
+    <uses-permission
+        android:name="android.permission.ACCESS_FINE_LOCATION"
+        android:maxSdkVersion="30" />
+
+    <!-- Required to instantiate android.media.audiofx.Equalizer / BassBoost. -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+
+    <!--
+      The companion must install on devices/emulators without Bluetooth
+      hardware; all Bluetooth code paths are null-safe. Audio effects fall
+      back to a visible "not supported" banner there.
+      -->
+    <uses-feature
+        android:name="android.hardware.bluetooth"
+        android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.XOEV53"
+        tools:targetApi="34">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.XOEV53">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          No manifest-declared BroadcastReceiver on purpose: the Bluetooth
+          receiver is registered dynamically by BluetoothStateRepository
+          (see BluetoothReceiver.kt). That gives us a typed callback into the
+          StateFlow, correct RECEIVER_NOT_EXPORTED registration on Android 13+,
+          and clean unregistration with the ViewModel lifecycle. ACL /
+          battery / adapter-state broadcasts are protected system broadcasts
+          and are delivered to context-registered receivers.
+          -->
+    </application>
+</manifest>
