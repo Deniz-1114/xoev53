@@ -116,8 +116,8 @@ class AudioFxController {
                 eq.setBandLevel(deviceBand.toShort(), levelMb.toShort())
             }
             bassBoost?.let { bass ->
-                // BassBoost strength is 0..1000 (per-mille).
-                bass.setStrength(settings.bassStrength.coerceIn(0, 1000))
+                // BassBoost strength is 0..1000 (per-mille), passed as a Short.
+                bass.setStrength(settings.bassStrength.coerceIn(0, 1000).toShort())
                 bass.setEnabled(settings.enabled && settings.bassStrength > 0)
             }
             eq.setEnabled(settings.enabled)
