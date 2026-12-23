@@ -30,17 +30,21 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
+      # ubuntu-latest runners ship the Android SDK at $ANDROID_HOME with
+      # cmdline-tools on PATH. Install the exact platform/build-tools this
+      # project targets instead of relying on whatever is preinstalled.
       - name: Install Android SDK packages (platform 34)
         run: |
-          sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools"
+          SDKMANAGER="$(command -v sdkmanager || echo "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager")"
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "Using sdkmanager at $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" "platforms;android-34" "build-tools;34.0.0" "platform-tools"
 
       # The repo intentionally does not check in the generated
       # gradle-wrapper.jar (a binary produced by Gradle), so CI installs
