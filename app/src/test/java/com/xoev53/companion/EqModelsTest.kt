@@ -49,7 +49,7 @@ class EqModelsTest {
     }
 
     @Test
-    fun `bass strength is clamped to 0..1000`() {
+    fun `bass strength is clamped between 0 and 1000`() {
         assertEquals(1000, EqSettings.Default.withBassStrength(5000).bassStrength)
         assertEquals(0, EqSettings.Default.withBassStrength(-5).bassStrength)
         assertEquals(EqPreset.CUSTOM, EqSettings.Default.withBassStrength(10).preset)
